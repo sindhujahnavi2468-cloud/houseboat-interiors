@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Houseboat Interiors — Dwell In Style</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Manrope:wght@400;500;600&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<style>
+:root{--navy:#0b2d4f;--navy2:#123f6b;--cream:#faf7f2;--sand:#efe9dd;--ink:#14202e;--gold:#c9a96a;--muted:#5d6b7a}
+*{box-sizing:border-box;margin:0}html{scroll-behavior:smooth}
+body{font-family:Manrope,sans-serif;background:var(--cream);color:var(--ink)}
+h1,h2,h3,.serif{font-family:'Cormorant Garamond',serif;font-weight:400}
+h2{font-size:clamp(34px,5vw,60px);line-height:1.05}em{color:var(--navy2)}
+section{padding:90px 6vw}.tag{font-size:11px;letter-spacing:.25em;text-transform:uppercase;color:var(--muted);margin-bottom:14px}
+nav{position:fixed;top:0;left:0;right:0;z-index:20;display:flex;justify-content:space-between;align-items:center;padding:18px 6vw;background:rgba(250,247,242,.85);backdrop-filter:blur(10px)}
+nav b{font-family:'Cormorant Garamond';letter-spacing:.15em;color:var(--navy);font-size:18px}nav a{font-size:12px;letter-spacing:.15em;text-transform:uppercase;color:var(--ink);text-decoration:none;margin-left:24px}
+.btn{display:inline-block;background:var(--navy);color:#fff;padding:16px 30px;font-size:12px;letter-spacing:.18em;text-transform:uppercase;border:0;cursor:pointer;text-decoration:none;transition:.3s}.btn:hover{background:var(--gold);color:var(--navy);transform:translateY(-2px)}
+.ph{background:linear-gradient(135deg,var(--sand),#d9d2c1);display:flex;align-items:center;justify-content:center;color:var(--muted);font-size:12px;letter-spacing:.15em;text-transform:uppercase;width:100%;height:100%}
+.im{width:100%;height:100%;object-fit:cover;display:block}
+#hero{position:relative;height:100vh;min-height:620px;padding:0;overflow:hidden;color:#fff;display:flex;align-items:center}
+#hero .bg{position:absolute;inset:0}#hero .bg>*{width:100%;height:100%;object-fit:cover}
+#hero .ov{position:absolute;inset:0;background:linear-gradient(90deg,rgba(11,45,79,.8),rgba(11,45,79,.15))}
+#hero .tx{position:relative;padding:0 6vw;max-width:900px}#hero h1{font-size:clamp(48px,8vw,110px);line-height:.98}
+#hero p{margin:22px 0 32px;max-width:480px;line-height:1.7;opacity:.9}
+.stats{display:flex;gap:40px;margin-top:40px}.stats b{font-family:'Cormorant Garamond';font-size:44px;display:block}.stats span{font-size:12px;opacity:.8}
+.about{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center}.about .pic{height:540px}
+.team{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:20px;margin-top:34px}.team .pic{height:190px;margin-bottom:10px}.team small{color:var(--muted)}
+.cats{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:26px;margin-top:40px;align-items:start}
+.card{cursor:pointer;transition:.4s}.card:nth-child(even){margin-top:50px}.card:hover{transform:translateY(-8px)}
+.card .pic{height:340px;overflow:hidden}.card .pic>*{transition:.6s}.card:hover .pic>*{transform:scale(1.07)}
+.card h3{font-size:26px;margin-top:14px}.card small{color:var(--muted);font-size:12px;letter-spacing:.1em}
+.gal{columns:3 260px;gap:16px;margin-top:30px}.gal>div{margin-bottom:16px;break-inside:avoid;min-height:220px}
+.back{background:none;border:0;cursor:pointer;font:inherit;font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--navy);margin-bottom:20px}
+#quiz{background:var(--navy);color:#fff}#quiz em{color:var(--gold)}#quiz .tag{color:#9fb6cf}
+.qs{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:20px;margin:40px 0}
+.q{position:relative;height:340px;cursor:pointer;overflow:hidden;border:2px solid transparent;transition:.4s}.q:hover{transform:translateY(-10px) rotate(-1deg);border-color:var(--gold)}
+.q .lb{position:absolute;left:0;right:0;bottom:0;padding:20px;background:linear-gradient(transparent,rgba(0,0,0,.8))}.q h3{font-size:30px}.q small{opacity:.8}
+.res{background:var(--cream);color:var(--ink);padding:40px;margin-top:20px}
+#viz .wrap{display:grid;grid-template-columns:3fr 1fr;gap:20px;margin-top:30px}
+#cv{height:540px;background:#222;position:relative;cursor:grab;overflow:hidden}#cv canvas{display:block}
+.ctl{background:#fff;padding:20px;font-size:13px;display:flex;flex-direction:column;gap:14px;max-height:540px;overflow:auto}
+.ctl label{font-size:11px;letter-spacing:.15em;text-transform:uppercase;color:var(--muted);display:block;margin-bottom:6px}
+.sw{display:flex;gap:8px;flex-wrap:wrap}.sw i{width:28px;height:28px;border-radius:50%;cursor:pointer;border:2px solid #fff;box-shadow:0 0 0 1px #bbb}
+.pills{display:flex;gap:6px;flex-wrap:wrap}.pills button{border:1px solid var(--navy);background:none;padding:7px 12px;cursor:pointer;font-size:11px;letter-spacing:.1em;text-transform:uppercase}.pills button:hover,.pills .on{background:var(--navy);color:#fff}
+.t{display:grid;grid-template-columns:1.1fr 1fr;gap:50px;align-items:center}.t h2 span{color:#9aa3ad}
+.t blockquote{font-size:20px;line-height:1.6;margin:26px 0 16px}.t .who{color:var(--navy2);font-weight:600}
+.t .pic{height:440px;transform:rotate(4deg);box-shadow:0 30px 60px rgba(0,0,0,.2);transition:.5s}
+.arrows button{width:46px;height:46px;border-radius:50%;border:1px solid var(--navy);background:none;cursor:pointer;font-size:18px;margin-right:10px}.arrows button:hover{background:var(--navy);color:#fff}
+#cta{text-align:center;padding:130px 6vw}#cta h2{font-size:clamp(44px,7vw,92px);margin:14px 0}#cta p{max-width:420px;margin:0 auto 34px;color:var(--muted);line-height:1.6}
+footer{background:var(--navy);color:#cfdbe8;padding:40px 6vw;display:flex;justify-content:space-between;flex-wrap:wrap;gap:20px;font-size:13px}footer a{color:#fff;margin-right:18px}
+.rv{opacity:0;transform:translateY(40px);transition:1s}.rv.in{opacity:1;transform:none}
+/* admin */
+#admin{display:none;position:fixed;inset:0;z-index:100;background:#f1efe9;overflow:auto;padding:30px 5vw}
+#admin h2{font-size:34px}#admin fieldset{background:#fff;border:0;padding:22px;margin:18px 0}#admin legend{font-family:'Cormorant Garamond';font-size:24px;color:var(--navy);float:left;width:100%;margin-bottom:12px}
+#admin .f{margin:10px 0;clear:both}#admin .f label{font-size:12px;font-weight:600;display:block}#admin .f small{color:#b05a00;display:block;margin:2px 0 4px;font-size:11px}
+#admin input,#admin textarea,#admin select{width:100%;padding:9px;border:1px solid #ccc;font:inherit}#admin textarea{height:80px}
+#admin .row{display:flex;gap:8px;align-items:center}#admin .row button,#admin .sm{padding:8px 12px;background:var(--navy);color:#fff;border:0;cursor:pointer;white-space:nowrap}
+#admin .sub{border:1px dashed #bbb;padding:12px;margin:10px 0}#admin .del{background:#a33!important}
+#bar{position:sticky;top:0;background:#f1efe9;padding:10px 0;z-index:5;display:flex;gap:10px;align-items:center}#bar .btn{padding:12px 22px}
+@media(max-width:800px){.about,.t,#viz .wrap{grid-template-columns:1fr}nav a{display:none}.card:nth-child(even){margin-top:0}}
+</style></head><body>
+
+<!-- ==================== CONFIG: FILL THESE IN ==================== -->
+<script>
+const CONFIG={
+  JSONBIN_ID:"",          // Bin ID from jsonbin.io
+  JSONBIN_KEY:"",         // X-Master-Key (or Access Key with update rights)
+  CLOUDINARY_CLOUD:"",    // Cloud name
+  CLOUDINARY_PRESET:"",   // UNSIGNED upload preset name
+  ADMIN_PASSWORD:"change-me", // password for /#admin
+  WHATSAPP:"917032496558",
+  MAPS:"https://maps.app.goo.gl/F342nepVBoiCscWz5",
+  YOUTUBE:"https://youtu.be/qmSGsIb-ecM",
+  FACEBOOK:"https://www.facebook.com/101808334772167",
+  INSTAGRAM:"https://www.instagram.com/houseboatinteriorshyd/"
+};
+</script>
+
+<nav><b>HOUSEBOAT INTERIORS</b><div><a href="#about">About</a><a href="#portfolio">Portfolio</a><a href="#quiz">Style Quiz</a><a href="#viz">3D Studio</a><a href="#cta">Contact</a></div></nav>
+<div id="app"></div>
+<footer><div><b class="serif" style="font-size:20px;color:#fff">HOUSEBOAT INTERIORS</b><br>Dwell In Style · Hyderabad</div><div id="links"></div></footer>
+<div id="admin"></div>
+
+<script>
+const $=s=>document.querySelector(s);
+const defStyle=(id,name,desc)=>({id,name,img:"",desc});
+const DEFAULT={
+ hero:{type:"image",url:"",title:"Elevate Your Everyday Space",sub:"Premium home interiors — practical design, quality execution. 2BHK, 3BHK & villas, starting ₹6L+.",btn:"Book Consultation",stats:[{n:"120+",l:"Satisfied Clients"},{n:"522",l:"Projects Shared"},{n:"₹6L+",l:"Starting Budget"}]},
+ about:{tag:"About us",title:"Designed for <em>living</em>",text:"Houseboat Interiors is a Hyderabad-based design studio creating homes that feel as good as they look. We blend practical planning with refined materials, and manage every step through to quality execution.",photo:"",team:[{name:"Lead Designer",role:"Founder",img:""},{name:"Project Manager",role:"Execution",img:""},{name:"3D Visualiser",role:"Design",img:""}]},
+ cats:[{id:"kitchens",name:"Kitchens",cover:"",items:[{url:"",style:"modern"},{url:"",style:"luxury"},{url:"",style:"minimalist"}]},{id:"bedrooms",name:"Bedrooms",cover:"",items:[{url:"",style:"classic"},{url:"",style:"luxury"},{url:"",style:"minimalist"}]},{id:"living",name:"Living Rooms",cover:"",items:[{url:"",style:"modern"},{url:"",style:"classic"},{url:"",style:"luxury"}]},{id:"wardrobes",name:"Wardrobes",cover:"",items:[{url:"",style:"modern"},{url:"",style:"minimalist"}]}],
+ quiz:[defStyle("modern","Modern","Clean lines, bold forms, smart storage"),defStyle("luxury","Luxury","Rich marble, brass, statement lighting"),defStyle("classic","Classic","Timeless woodwork, symmetry, warmth"),defStyle("minimalist","Minimalist","Calm, uncluttered, quietly beautiful")],
+ tests:[{quote:"Amazing interior design team! They transformed our space into a beautiful sanctuary. Highly recommended!",name:"Client Name",role:"Hyderabad",img:""}],
+ cta:{tag:"Now booking",title:"Start Your <em>Project</em>",text:"Tell us about your space. We take on a limited number of commissions each year.",btn:"Book a Consultation"}
+};
+let D=JSON.parse(JSON.stringify(DEFAULT)),ti=0;
+const hasBin=()=>CONFIG.JSONBIN_ID&&CONFIG.JSONBIN_KEY;
+async function load(){
+ try{const l=localStorage.getItem("hb_data");if(l)D=JSON.parse(l)}catch(e){}
+ if(CONFIG.JSONBIN_ID){try{const r=await fetch("https://api.jsonbin.io/v3/b/"+CONFIG.JSONBIN_ID+"/latest",{headers:CONFIG.JSONBIN_KEY?{"X-Master-Key":CONFIG.JSONBIN_KEY}:{}});const j=await r.json();if(j.record&&j.record.hero)D=j.record}catch(e){console.warn("JSONBin load failed",e)}}
+}
+async function save(){
+ try{localStorage.setItem("hb_data",JSON.stringify(D))}catch(e){}
+ if(!hasBin()){alert("Saved in this browser only. Fill JSONBIN_ID & JSONBIN_KEY in CONFIG to publish for everyone.");return}
+ const r=await fetch("https://api.jsonbin.io/v3/b/"+CONFIG.JSONBIN_ID,{method:"PUT",headers:{"Content-Type":"application/json","X-Master-Key":CONFIG.JSONBIN_KEY},body:JSON.stringify(D)});
+ alert(r.ok?"Published ✔":"Save failed: "+r.status);
+}
+const img=(u,l)=>u?(/\.(mp4|webm|mov|m4v)(\?|$)|\/video\/upload\//.test(u)?`<video class="im" src="${u}" autoplay muted loop playsinline></video>`:`<img class="im" src="${u}" alt="${l||""}" loading="lazy">`):`<div class="ph">${l||"Image"}</div>`;
+const get=(o,p)=>p.split(".").reduce((a,k)=>a&&a[k],o);
+const setp=(o,p,v)=>{const k=p.split(".");const l=k.pop();k.reduce((a,x)=>a[x],o)[l]=v};
+
+/* ============ SITE ============ */
+function render(){
+ const h=D.hero,a=D.about,c=D.cta,t=D.tests[ti%D.tests.length]||{};
+ const hm=h.url?(h.type==="video"?`<video src="${h.url}" autoplay muted loop playsinline></video>`:`<img src="${h.url}" alt="">`):`<div class="ph" style="background:linear-gradient(160deg,#f6e3cf,#e9b98a)"></div>`;
+ $("#app").innerHTML=`
+ <section id="hero"><div class="bg">${hm}</div><div class="ov"></div><div class="tx rv"><h1>${h.title}</h1><p>${h.sub}</p><a class="btn" href="#cta">${h.btn}</a>
+  <div class="stats">${h.stats.map(s=>`<div><b>${s.n}</b><span>${s.l}</span></div>`).join("")}</div></div></section>
+ <section id="about"><div class="about"><div class="pic rv">${img(a.photo,"Designer photo")}</div><div class="rv"><div class="tag">${a.tag}</div><h2>${a.title}</h2><p style="margin-top:22px;line-height:1.8;color:var(--muted)">${a.text}</p>
+  <div class="team">${a.team.map(m=>`<div><div class="pic">${img(m.img,m.name)}</div><b>${m.name}</b><br><small>${m.role}</small></div>`).join("")}</div></div></div></section>
+ <section id="portfolio"><div class="tag">Selected work</div><h2>Our <em>portfolio</em></h2><div id="pf"></div></section>
+ <section id="quiz"><div class="tag">Style finder</div><h2>Find your <em>style</em></h2><p style="margin-top:14px;opacity:.8">Tap the room that feels most like home.</p>
+  <div class="qs">${D.quiz.map(q=>`<div class="q rv" onclick="quiz('${q.id}')">${img(q.img,q.name)}<div class="lb"><h3>${q.name}</h3><small>${q.desc}</small></div></div>`).join("")}</div><div id="qr"></div></section>
+ <section id="viz"><div class="tag">3D studio</div><h2>Design your <em>room</em></h2><p style="margin-top:14px;color:var(--muted)">Drag to rotate · scroll to zoom · change style, colours, furniture and lighting.</p>
+  <div class="wrap"><div id="cv"></div><div class="ctl" id="ctl"></div></div></section>
+ <section id="tm"><div class="t"><div class="rv"><h2><span>What Our</span><br>Customers Say</h2><blockquote>“${t.quote||""}”</blockquote><div class="who">${t.name||""} <small style="color:var(--muted);font-weight:400">/ ${t.role||""}</small></div>
+  <div class="arrows" style="margin-top:26px"><button onclick="tn(-1)">←</button><button onclick="tn(1)">→</button></div></div><div class="pic">${img(t.img,"Their project")}</div></div></section>
+ <section id="cta"><div class="tag">${c.tag}</div><h2>${c.title}</h2><p>${c.text}</p><a class="btn" href="https://wa.me/${CONFIG.WHATSAPP}?text=Hi%20Houseboat%20Interiors%2C%20I%27d%20like%20to%20book%20a%20consultation" target="_blank">${c.btn} →</a></section>`;
+ $("#links").innerHTML=[["Instagram",CONFIG.INSTAGRAM],["Location",CONFIG.MAPS],["YouTube",CONFIG.YOUTUBE],["Facebook",CONFIG.FACEBOOK],["WhatsApp","https://wa.me/"+CONFIG.WHATSAPP]].map(l=>`<a href="${l[1]}" target="_blank">${l[0]}</a>`).join("");
+ portfolio();reveal();initViz();
+}
+function tn(d){ti=(ti+d+D.tests.length)%D.tests.length;const s=window.scrollY;render();scrollTo(0,s)}
+function portfolio(cat){
+ const el=$("#pf");
+ if(!cat){el.innerHTML=`<div class="cats">${D.cats.map(c=>`<div class="card rv" onclick="portfolio('${c.id}')"><div class="pic">${img(c.cover||(c.items[0]||{}).url,c.name)}</div><h3>${c.name}</h3><small>${c.items.length} PROJECTS →</small></div>`).join("")}</div>`;reveal();return}
+ const c=D.cats.find(x=>x.id===cat);
+ el.innerHTML=`<button class="back" onclick="portfolio()">← All categories</button><h3 style="font-size:40px">${c.name}</h3><div class="gal">${c.items.map(i=>`<div>${img(i.url,c.name+" · "+i.style)}</div>`).join("")}</div>`;
+ el.scrollIntoView({behavior:"smooth"});
+}
+function quiz(id){
+ const q=D.quiz.find(x=>x.id===id);let n=0;
+ const items=D.cats.flatMap(c=>c.items.filter(i=>i.style===id).map(i=>({...i,cat:c.name})));
+ $("#qr").innerHTML=`<div class="res"><div class="tag">Your style</div><h2 style="font-size:46px">You’re <em style="color:var(--navy2)">${q.name}</em></h2><p style="margin:10px 0 20px;color:var(--muted)">${q.desc}</p>
+  <div class="gal">${items.length?items.map(i=>`<div>${img(i.url,i.cat)}</div>`).join(""):"<p>No designs tagged yet.</p>"}</div>
+  <div style="margin-top:20px"><a class="btn" href="#viz" onclick="applyStyle('${id}')">Try it in 3D →</a></div></div>`;
+ $("#qr").scrollIntoView({behavior:"smooth"});
+}
+function reveal(){const o=new IntersectionObserver(e=>e.forEach(x=>x.isIntersecting&&x.target.classList.add("in")),{threshold:.12});document.querySelectorAll(".rv").forEach(e=>o.observe(e))}
+
+/* ============ 3D VISUALISER ============ */
+const PRESETS={modern:{wall:"#d9dde2",floor:"#8a8f94",sofa:"#4a5563",accent:"#e07a3f"},luxury:{wall:"#1c2b44",floor:"#d8cdb9",sofa:"#b08d57",accent:"#c9a96a"},classic:{wall:"#e8dcc4",floor:"#6b4a2f",sofa:"#7a2e2e",accent:"#3f5b3a"},minimalist:{wall:"#f4f1ea",floor:"#cdbfa6",sofa:"#e5e0d5",accent:"#8a9a7b"}};
+const S={wall:"#d9dde2",floor:"#8a8f94",sofa:"#4a5563",accent:"#e07a3f",hour:14,lamp:true,rug:true,plant:true,art:true,ceil:true};
+let V={};
+function applyStyle(id){Object.assign(S,PRESETS[id]);if(V.m)updViz();ctl()}
+function initViz(){
+ const cv=$("#cv");if(!cv||!window.THREE)return;
+ const r=new THREE.WebGLRenderer({antialias:true});r.setSize(cv.clientWidth,cv.clientHeight);r.shadowMap.enabled=true;cv.appendChild(r.domElement);
+ const sc=new THREE.Scene(),cam=new THREE.PerspectiveCamera(50,cv.clientWidth/cv.clientHeight,.1,100);
+ const M=c=>new THREE.MeshStandardMaterial({color:c,roughness:.7}),B=(w,h,d,m,x,y,z)=>{const o=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),m);o.position.set(x,y,z);o.castShadow=o.receiveShadow=true;g.add(o);return o};
+ const g=new THREE.Group();sc.add(g);
+ const mw=M(S.wall),mf=M(S.floor),ms=M(S.sofa),ma=M(S.accent),mwood=M("#6b4a2f");mw.side=THREE.DoubleSide;
+ B(8,.1,8,mf,0,0,0);B(8,3.2,.1,mw,0,1.6,-4);B(.1,3.2,8,mw,-4,1.6,0);
+ const win=B(.05,1.8,2.6,new THREE.MeshBasicMaterial({color:"#bfe3ff"}),-3.93,1.8,.5);
+ const rug=B(3.6,.03,2.6,ma,0,.07,.8);
+ B(3.2,.45,1.1,ms,0,.3,-.9);B(3.2,.8,.3,ms,0,.75,-1.35);B(.3,.65,1.1,ms,-1.7,.45,-.9);B(.3,.65,1.1,ms,1.7,.45,-.9);
+ B(1.4,.12,.8,mwood,0,.45,.9);B(.1,.35,.1,mwood,-.6,.25,.6);B(.1,.35,.1,mwood,.6,.25,.6);B(.1,.35,.1,mwood,-.6,.25,1.2);B(.1,.35,.1,mwood,.6,.25,1.2);
+ const art=B(1.6,1,.05,ma,0,2,-3.92);
+ const plant=new THREE.Group();plant.position.set(3.2,0,-3);g.add(plant);
+ const pot=new THREE.Mesh(new THREE.CylinderGeometry(.3,.22,.5),M("#c46a3a"));pot.position.y=.25;plant.add(pot);
+ for(let i=0;i<5;i++){const l=new THREE.Mesh(new THREE.SphereGeometry(.3,12,12),M("#3d7a43"));l.position.set((Math.random()-.5)*.4,.8+i*.22,(Math.random()-.5)*.4);plant.add(l)}
+ const lampG=new THREE.Group();lampG.position.set(-2.9,0,-3);g.add(lampG);
+ const pole=new THREE.Mesh(new THREE.CylinderGeometry(.04,.04,1.8),M("#222"));pole.position.y=.9;lampG.add(pole);
+ const sh=new THREE.Mesh(new THREE.SphereGeometry(.3,16,16),new THREE.MeshBasicMaterial({color:"#fff2cc"}));sh.position.y=1.9;lampG.add(sh);
+ const pl=new THREE.PointLight("#ffd9a0",1.2,9);pl.position.set(-2.9,1.9,-3);sc.add(pl);
+ const amb=new THREE.AmbientLight("#fff",.5),sun=new THREE.DirectionalLight("#fff",.8);sun.castShadow=true;sc.add(amb,sun);
+ V={r,sc,cam,mw,mf,ms,ma,amb,sun,pl,rug,art,plant,lampG,win,th:.6,ph:.35,d:11,m:1};
+ const place=()=>{cam.position.set(V.d*Math.sin(V.th)*Math.cos(V.ph),V.d*Math.sin(V.ph)+1,V.d*Math.cos(V.th)*Math.cos(V.ph));cam.lookAt(0,1,0)};
+ let dn=false,lx=0,ly=0;
+ cv.onpointerdown=e=>{dn=true;lx=e.clientX;ly=e.clientY};addEventListener("pointerup",()=>dn=false);
+ addEventListener("pointermove",e=>{if(!dn)return;V.th-=(e.clientX-lx)*.006;V.ph=Math.max(.05,Math.min(1.2,V.ph+(e.clientY-ly)*.004));lx=e.clientX;ly=e.clientY});
+ cv.addEventListener("wheel",e=>{e.preventDefault();V.d=Math.max(5,Math.min(16,V.d+e.deltaY*.01))},{passive:false});
+ (function loop(){if(!document.body.contains(cv))return;place();r.render(sc,cam);requestAnimationFrame(loop)})();
+ updViz();ctl();
+}
+function updViz(){
+ const h=S.hour,day=Math.max(0,Math.sin((h-6)/12*Math.PI)),warm=h<8||h>17;
+ V.mw.color.set(S.wall);V.mf.color.set(S.floor);V.ms.color.set(S.sofa);V.ma.color.set(S.accent);
+ V.sun.intensity=.15+day*.9;V.sun.color.set(warm?"#ffb070":"#ffffff");V.sun.position.set(-6,3+day*5,4);
+ V.amb.intensity=.15+day*.45;V.pl.intensity=S.lamp?1.4:0;V.lampG.visible=true;
+ V.rug.visible=S.rug;V.art.visible=S.art;V.plant.visible=S.plant;
+ V.r.setClearColor(day>.2?"#cfe6f7":"#0e1626");V.win.material.color.set(day>.2?"#bfe3ff":"#1a2a4a");
+}
+function ctl(){
+ const sw=(k,cols)=>`<div class="sw">${cols.map(c=>`<i style="background:${c}" onclick="S.${k}='${c}';updViz()"></i>`).join("")}<input type="color" value="${S[k]}" style="width:32px;height:28px;padding:0;border:0" oninput="S.${k}=this.value;updViz()"></div>`;
+ $("#ctl").innerHTML=`<div><label>Style preset</label><div class="pills">${Object.keys(PRESETS).map(k=>`<button onclick="applyStyle('${k}')">${k}</button>`).join("")}</div></div>
+ <div><label>Walls</label>${sw("wall",["#f4f1ea","#d9dde2","#e8dcc4","#1c2b44","#a8b5a2","#e7c9b8"])}</div>
+ <div><label>Floor</label>${sw("floor",["#cdbfa6","#8a8f94","#6b4a2f","#d8cdb9","#3b2f2a"])}</div>
+ <div><label>Sofa</label>${sw("sofa",["#4a5563","#b08d57","#7a2e2e","#e5e0d5","#2f4a3a"])}</div>
+ <div><label>Rug & art accent</label>${sw("accent",["#e07a3f","#c9a96a","#3f5b3a","#8a9a7b","#0b2d4f"])}</div>
+ <div><label>Time of day</label><input type="range" min="6" max="22" value="${S.hour}" oninput="S.hour=+this.value;updViz()"></div>
+ <div><label>Furniture & lighting</label><div class="pills">${[["lamp","Lamp"],["rug","Rug"],["plant","Plant"],["art","Art"]].map(([k,n])=>`<button class="${S[k]?"on":""}" onclick="S.${k}=!S.${k};updViz();ctl()">${n}</button>`).join("")}</div></div>`;
+}
+
+/* ============ ADMIN ============ */
+const F=(p,l,hint,kind)=>{const v=get(D,p)??"";const up=kind==="media"?`<button onclick="up('${p}')">Upload</button>`:"";
+ return `<div class="f"><label>${l}</label>${hint?`<small>${hint}</small>`:""}<div class="row">${kind==="area"?`<textarea oninput="setp(D,'${p}',this.value)">${v}</textarea>`:`<input value="${String(v).replace(/"/g,"&quot;")}" oninput="setp(D,'${p}',this.value)">`}${up}</div></div>`};
+const LS=(p,hint)=>`<small style="color:#b05a00">${hint}</small>`;
+function adm(){
+ const A=$("#admin"),I=(p,l,h)=>F(p,l,h,"media");
+ A.innerHTML=`<div id="bar"><h2 style="flex:1">Admin — full site control</h2><button class="btn" onclick="save()">Save & Publish</button><button class="btn" style="background:#777" onclick="location.hash='';location.reload()">Exit</button></div>
+ <p style="color:#666">Upload sends files to Cloudinary and fills in the URL. You can also paste any image/video URL.</p>
+ <fieldset><legend>Hero</legend>${I("hero.url","Hero image / video URL","Image: 1920×1080 px (JPG/WebP, <500 KB). Video: 1920×1080 MP4, 10–20 s, <8 MB, no audio.")}
+ <div class="f"><label>Media type</label><select onchange="D.hero.type=this.value"><option ${D.hero.type==="image"?"selected":""}>image</option><option ${D.hero.type==="video"?"selected":""}>video</option></select></div>
+ ${F("hero.title","Headline")}${F("hero.sub","Sub text","","area")}${F("hero.btn","Button text")}
+ ${D.hero.stats.map((s,i)=>F(`hero.stats.${i}.n`,"Stat "+(i+1)+" number")+F(`hero.stats.${i}.l`,"Stat "+(i+1)+" label")).join("")}</fieldset>
+ <fieldset><legend>About & team</legend>${F("about.tag","Small label")}${F("about.title","Title (HTML ok)")}${F("about.text","Text","","area")}${I("about.photo","Designer photo","Portrait 900×1000 px, JPG/WebP <300 KB")}
+ ${D.about.team.map((m,i)=>`<div class="sub">${F(`about.team.${i}.name`,"Name")}${F(`about.team.${i}.role`,"Role")}${I(`about.team.${i}.img`,"Photo","Square/portrait 600×750 px")}<button class="sm del" onclick="D.about.team.splice(${i},1);adm()">Remove</button></div>`).join("")}<button class="sm" onclick="D.about.team.push({name:'Name',role:'Role',img:''});adm()">+ Team member</button></fieldset>
+ <fieldset><legend>Portfolio categories</legend>${D.cats.map((c,ci)=>`<div class="sub"><b>${c.name}</b>${F(`cats.${ci}.name`,"Category name")}${F(`cats.${ci}.id`,"ID (no spaces)")}${I(`cats.${ci}.cover`,"Cover image","Portrait 800×1000 px, JPG/WebP <250 KB")}
+  ${c.items.map((it,ii)=>`<div class="sub">${I(`cats.${ci}.items.${ii}.url`,"Gallery image #"+(ii+1),"1600×1200 px (landscape) or 1200×1600 (portrait), <400 KB")}<div class="f"><label>Style tag (used by quiz)</label><select onchange="D.cats[${ci}].items[${ii}].style=this.value">${D.quiz.map(q=>`<option ${q.id===it.style?"selected":""}>${q.id}</option>`).join("")}</select></div><button class="sm del" onclick="D.cats[${ci}].items.splice(${ii},1);adm()">Remove</button></div>`).join("")}
+  <button class="sm" onclick="D.cats[${ci}].items.push({url:'',style:'modern'});adm()">+ Add image</button> <button class="sm del" onclick="D.cats.splice(${ci},1);adm()">Delete category</button></div>`).join("")}<button class="sm" onclick="D.cats.push({id:'new'+Date.now(),name:'New Category',cover:'',items:[]});adm()">+ Category</button></fieldset>
+ <fieldset><legend>Style quiz cards</legend>${D.quiz.map((q,i)=>`<div class="sub">${F(`quiz.${i}.name`,"Name")}${F(`quiz.${i}.desc`,"Short description")}${I(`quiz.${i}.img`,"Card image","Portrait 800×1000 px (4:5), <250 KB")}</div>`).join("")}</fieldset>
+ <fieldset><legend>Testimonials</legend>${D.tests.map((t,i)=>`<div class="sub">${F(`tests.${i}.quote`,"Quote","","area")}${F(`tests.${i}.name`,"Client name")}${F(`tests.${i}.role`,"Role / location")}${I(`tests.${i}.img`,"Their project photo","Portrait 900×1100 px, <300 KB")}<button class="sm del" onclick="D.tests.splice(${i},1);adm()">Remove</button></div>`).join("")}<button class="sm" onclick="D.tests.push({quote:'',name:'',role:'',img:''});adm()">+ Testimonial</button></fieldset>
+ <fieldset><legend>Start your project</legend>${F("cta.tag","Small label")}${F("cta.title","Title (HTML ok)")}${F("cta.text","Text","","area")}${F("cta.btn","Button text")}</fieldset>
+ <button class="btn" onclick="save()">Save & Publish</button> <button class="sm del" style="padding:14px" onclick="if(confirm('Reset everything to defaults?')){D=JSON.parse(JSON.stringify(DEFAULT));adm()}">Reset to defaults</button>`;
+}
+function up(p){
+ if(!CONFIG.CLOUDINARY_CLOUD||!CONFIG.CLOUDINARY_PRESET)return alert("Fill CLOUDINARY_CLOUD and CLOUDINARY_PRESET in CONFIG first, or paste a URL.");
+ const i=document.createElement("input");i.type="file";i.accept="image/*,video/*";
+ i.onchange=async()=>{const f=new FormData();f.append("file",i.files[0]);f.append("upload_preset",CONFIG.CLOUDINARY_PRESET);
+  try{const r=await fetch(`https://api.cloudinary.com/v1_1/${CONFIG.CLOUDINARY_CLOUD}/auto/upload`,{method:"POST",body:f});const j=await r.json();if(!j.secure_url)throw j;setp(D,p,j.secure_url);if(j.resource_type==="video"&&p==="hero.url")D.hero.type="video";adm()}catch(e){alert("Upload failed: "+(e.error?e.error.message:e))}};i.click()};
+function checkAdmin(){
+ if(location.hash==="#admin"){const pw=prompt("Admin password");if(pw===CONFIG.ADMIN_PASSWORD){$("#admin").style.display="block";adm()}else location.hash=""}
+}
+addEventListener("hashchange",checkAdmin);
+load().then(()=>{render();checkAdmin()});
+</script></body></html>
